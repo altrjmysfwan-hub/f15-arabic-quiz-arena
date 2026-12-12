@@ -70,42 +70,61 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-wood: var(--wood);
+  --color-wood-dark: var(--wood-dark);
+  --color-wood-light: var(--wood-light);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --shadow-soft: var(--shadow-soft);
+  --font-sans: "Tajawal", system-ui, sans-serif;
+  --font-display: "Lalezar", "Tajawal", system-ui, sans-serif;
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --radius: 0.9rem;
+  /* Warm white surfaces with walnut-brown ink and wood accents. */
+  --background: oklch(0.982 0.008 80);
+  --foreground: oklch(0.27 0.04 50);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.27 0.04 50);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --popover-foreground: oklch(0.27 0.04 50);
+  --primary: oklch(0.43 0.075 52);
+  --primary-foreground: oklch(0.985 0.01 85);
+  --secondary: oklch(0.945 0.022 78);
+  --secondary-foreground: oklch(0.33 0.055 50);
+  --muted: oklch(0.955 0.015 80);
+  --muted-foreground: oklch(0.5 0.035 55);
+  --accent: oklch(0.92 0.035 75);
+  --accent-foreground: oklch(0.33 0.055 50);
+  --destructive: oklch(0.55 0.19 27);
+  --destructive-foreground: oklch(0.985 0.01 85);
+  --border: oklch(0.89 0.025 75);
+  --input: oklch(0.86 0.03 72);
+  --ring: oklch(0.6 0.09 60);
+  --wood: oklch(0.47 0.085 55);
+  --wood-dark: oklch(0.31 0.055 48);
+  --wood-light: oklch(0.66 0.1 68);
+  --gold: oklch(0.8 0.12 85);
+  --gold-foreground: oklch(0.3 0.06 60);
+  --success: oklch(0.52 0.11 150);
+  --success-soft: oklch(0.95 0.04 150);
+  --shadow-soft: 0 8px 30px -12px color-mix(in oklab, var(--wood-dark) 35%, transparent);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --sidebar: oklch(0.982 0.008 80);
+  --sidebar-foreground: oklch(0.27 0.04 50);
+  --sidebar-primary: oklch(0.43 0.075 52);
+  --sidebar-primary-foreground: oklch(0.985 0.01 85);
+  --sidebar-accent: oklch(0.92 0.035 75);
+  --sidebar-accent-foreground: oklch(0.33 0.055 50);
+  --sidebar-border: oklch(0.89 0.025 75);
+  --sidebar-ring: oklch(0.6 0.09 60);
 }
 
 .dark {
@@ -152,5 +171,20 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
   }
+}
+
+/* Wood plank surface: fine grain lines over a warm brown gradient. */
+@utility bg-wood {
+  background-color: var(--wood);
+  background-image:
+    repeating-linear-gradient(
+      91deg,
+      color-mix(in oklab, var(--wood-dark) 26%, transparent) 0 2px,
+      transparent 2px 11px,
+      color-mix(in oklab, var(--wood-light) 16%, transparent) 11px 12px,
+      transparent 12px 29px
+    ),
+    linear-gradient(160deg, var(--wood-light) -30%, var(--wood) 35%, var(--wood-dark) 110%);
 }

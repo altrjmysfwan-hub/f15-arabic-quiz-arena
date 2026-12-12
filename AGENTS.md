@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Game tables have RLS on with no anon/authenticated policies: the browser never reads or writes them. All game reads and writes go through server functions in `src/lib/game.functions.ts` using the service-role client, after checking the device's player token. Why: players have no accounts, and answers must stay hidden until the host reveals them.
+- Live sync is a data-free "doorbell": DB triggers broadcast `changed` on the public topic `room:<room id>`; clients refetch room state through the server function (`src/hooks/use-room.ts`). Do not add tables to `supabase_realtime` or open anon SELECT policies for sync.
+- Room state is fetched with `useQuery` (not a route loader) because membership lives in the device's localStorage, which SSR cannot read.
+- Scores are never stored: a score is the sum of `score_events` rows the host added. Why: no automatic deductions, and undo is a row delete.
+- Shared rules and zod input schemas live in `src/lib/game-logic.ts` (client-safe); tests in `src/test/`.
+- UI text is Arabic and the page is RTL: use logical Tailwind classes (`ms-`, `me-`, `text-start`), and wrap Latin/number runs that must keep order in `dir="ltr"`.
